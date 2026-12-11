@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Plagiarism Checker</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px #00000010;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .uploads {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .upload-box {
+            padding: 25px;
+            border: 2px dashed #94a3b8;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            text-align: center;
+            background: #eff6ff;
+            border-radius: 10px;
+        }
+
+        .score {
+            font-size: 42px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .error {
+            margin-top: 20px;
+            color: #dc2626;
+            text-align: center;
+        }
+
+        @media(max-width: 600px) {
+            .uploads {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Plagiarism Checker</h1>
+    <p>Compare documents and detect textual similarities</p>
+</header>
+
+<div class="container">
+
+    <h2>Upload Your Documents</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <div class="uploads">
+
+            <div class="upload-box">
+                <h3>Document 1</h3>
+                <p>Upload your original document</p>
+                <input type="file" name="file1"
+                       accept=".pdf,.docx,.txt" required>
+            </div>
+
+            <div class="upload-box">
+                <h3>Document 2</h3>
+                <p>Upload the document to compare</p>
+                <input type="file" name="file2"
+                       accept=".pdf,.docx,.txt" required>
+            </div>
+
+        </div>
+
+        <button type="submit">Check Plagiarism</button>
+
+    </form>
+
+    {% if result %}
+    <div class="result">
+
+        <h2>Analysis Results</h2>
+
+        <div class="score">
+            {{ result.similarity }}%
+        </div>
+
+        <h3>{{ result.status }}</h3>
+
+        <p>Textual similarity between the two documents.</p>
+
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="error">
+        {{ error }}
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
